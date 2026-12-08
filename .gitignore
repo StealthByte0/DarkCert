@@ -1,0 +1,14 @@
+# Datos de ejecución: usuarios, logs y temporales NUNCA van al repositorio
+/storage/*.sqlite*
+/storage/.dummy_hash
+/storage/keys/
+/storage/logs/*
+/storage/tmp/*
+!/storage/logs/.gitkeep
+!/storage/tmp/.gitkeep
+
+# Llaves y contenedores generados por accidente
+*.key
+*.pfx
+*.p12
+*.jks

@@ -1,0 +1,30 @@
+# DarkCert - Apache (DocumentRoot debe apuntar a esta carpeta public/)
+
+Options -Indexes -MultiViews
+ServerSignature Off
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Bloquea archivos ocultos (.htaccess, .git, etc.)
+    RewriteRule (^|/)\. - [F,L]
+
+    # Archivos estáticos existentes se sirven tal cual; todo lo demás va al front controller
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteRule ^ index.php [L]
+</IfModule>
+
+# Ningún otro .php se puede ejecutar dentro de public/
+<FilesMatch "\.php$">
+    Require all denied
+</FilesMatch>
+<Files "index.php">
+    Require all granted
+</Files>
+
+<IfModule mod_php.c>
+    php_flag  display_errors      Off
+    php_flag  expose_php          Off
+    php_value upload_max_filesize 2M
+    php_value post_max_size       8M
+</IfModule>

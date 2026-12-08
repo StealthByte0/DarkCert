@@ -1,0 +1,11 @@
+.git
+.github
+storage/*.sqlite*
+storage/logs/*
+storage/tmp/*
+storage/keys
+storage/.dummy_hash
+tests
+docker-compose.yml
+*.md
+!README.md
