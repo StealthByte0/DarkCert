@@ -5,7 +5,7 @@
 #
 # The base image is tracked by Dependabot and the image is rebuilt every week by
 # .github/workflows/docker.yml, so OS and PHP security fixes arrive without code changes.
-FROM php:8.4-apache-trixie
+FROM php:8.6-apache-trixie
 
 # apt-get upgrade: pick up Debian security fixes published after the base image was built
 RUN apt-get update \
